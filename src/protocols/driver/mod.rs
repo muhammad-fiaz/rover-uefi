@@ -219,16 +219,19 @@ pub use supported_version::{
 };
 pub use virtio::{
     EfiVirtioDeviceProtocol, VIRTIO_DEVICE_PROTOCOL_GUID, VIRTIO_GPU_CONTROL_QUEUE,
-    VIRTIO_GPU_FLAG_FENCE, VIRTIO_GPU_MAX_SCANOUTS, VirtioAllocateSharedPages, VirtioDeviceRead,
+    VIRTIO_GPU_FLAG_FENCE, VIRTIO_GPU_MAX_SCANOUTS, VirtioAllocateSharedPages, VirtioBlkConfig,
+    VirtioBlkReqHeader, VirtioConsoleConfig, VirtioConsoleControl, VirtioDeviceRead,
     VirtioDeviceWrite, VirtioFreeSharedPages, VirtioGetDeviceFeatures, VirtioGetDeviceStatus,
     VirtioGetQueueNumMax, VirtioGpuControlHeader, VirtioGpuCtrlType, VirtioGpuFormat,
     VirtioGpuMemEntry, VirtioGpuPmode, VirtioGpuRectangle, VirtioGpuResourceAttachBacking,
     VirtioGpuResourceCreate2d, VirtioGpuResourceDetachBacking, VirtioGpuResourceFlush,
     VirtioGpuResourceUnref, VirtioGpuRespDisplayInfo, VirtioGpuSetScanout,
-    VirtioGpuTransferToHost2d, VirtioMapOperation, VirtioMapShared, VirtioSetDeviceStatus,
-    VirtioSetGuestFeatures, VirtioSetPageSize, VirtioSetQueueAddress, VirtioSetQueueAlign,
-    VirtioSetQueueNotify, VirtioSetQueueNum, VirtioSetQueueSel, VirtioUnmapShared,
-    device_id as virtio_device_id, status as virtio_status, virtio_spec_revision,
+    VirtioGpuTransferToHost2d, VirtioMapOperation, VirtioMapShared, VirtioMmioDevice,
+    VirtioNetConfig, VirtioNetHdr, VirtioSetDeviceStatus, VirtioSetGuestFeatures,
+    VirtioSetPageSize, VirtioSetQueueAddress, VirtioSetQueueAlign, VirtioSetQueueNotify,
+    VirtioSetQueueNum, VirtioSetQueueSel, VirtioUnmapShared, VirtqAvailHeader, VirtqDesc,
+    VirtqPackedDesc, VirtqUsedElem, VirtqUsedHeader, device_id as virtio_device_id,
+    status as virtio_status, virtio_spec_revision, vring_size,
 };
 pub use xen::{
     XENBUS_PROTOCOL_GUID, XENIO_PROTOCOL_GUID, XenBusProtocol, XenBusState, XenIoProtocol,

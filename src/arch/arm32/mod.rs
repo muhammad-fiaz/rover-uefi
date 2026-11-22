@@ -1,7 +1,24 @@
 //! # ARM 32-bit (ARMv7-A) Architecture
 //!
-//! Architectural registers, processor mode bits, and exception contexts
-//! for 32-bit ARM firmware environments.
+//! Architectural registers, processor mode bits, exception contexts,
+//! coprocessor registers, and memory management for 32-bit ARM firmware environments.
+
+pub mod cache;
+pub mod cp15;
+pub mod mmu;
+
+pub use cache::{
+    ARM32_CACHE_LINE_SIZE, dmb, dsb, invalidate_data_cache_range, invalidate_instruction_cache,
+    isb, writeback_data_cache_range, writeback_invalidate_data_cache_range,
+};
+pub use cp15::{
+    Cpacr, Dacr, Sctlr, Ttbcr, read_sctlr, read_ttbr0, read_vbar, write_sctlr, write_ttbr0,
+    write_vbar,
+};
+pub use mmu::{
+    SectionDescriptor, SmallPageDescriptor, first_level_type, tlb_invalidate_all,
+    tlb_invalidate_mva,
+};
 
 /// Processor execution mode bits in CPSR.
 pub const CPSR_MODE_MASK: u32 = 0x0000_001F;
@@ -26,6 +43,26 @@ pub const CPSR_IRQ_DISABLED: u32 = 0x0000_0080;
 pub const CPSR_FIQ_DISABLED: u32 = 0x0000_0040;
 /// Thumb execution state bit in CPSR (bit 5).
 pub const CPSR_THUMB_STATE: u32 = 0x0000_0020;
+
+/// ARM exception vector table offsets from vector base (`VBAR` or `0xFFFF0000`).
+pub mod vector_offset {
+    /// Reset vector offset.
+    pub const RESET: u32 = 0x00;
+    /// Undefined instruction vector offset.
+    pub const UNDEFINED_INSTRUCTION: u32 = 0x04;
+    /// Software Interrupt (SVC) vector offset.
+    pub const SOFTWARE_INTERRUPT: u32 = 0x08;
+    /// Prefetch Abort vector offset.
+    pub const PREFETCH_ABORT: u32 = 0x0C;
+    /// Data Abort vector offset.
+    pub const DATA_ABORT: u32 = 0x10;
+    /// Reserved vector offset.
+    pub const RESERVED: u32 = 0x14;
+    /// IRQ vector offset.
+    pub const IRQ: u32 = 0x18;
+    /// FIQ vector offset.
+    pub const FIQ: u32 = 0x1C;
+}
 
 /// ARM 32-bit general register state at exception entry.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

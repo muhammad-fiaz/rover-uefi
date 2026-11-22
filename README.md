@@ -36,18 +36,18 @@
 | **PEI & DXE Foundation** | PI PEI Services Table (`EfiPeiServices`) with PPI installation, notification, boot modes, and security dispatch; DXE Dispatcher architectures, architectural protocols, Hand-Off Blocks (HOBs), and Guided Section Extraction (`EFI_SECTION_GUID_DEFINED`) with native LZH decompression (`EFI_DECOMPRESS_PROTOCOL`). |
 | **Runtime Services** | Variable services (`get_variable`, `set_variable`, `get_next_variable_name`), time and wakeup alarms, virtual memory mapping (`set_virtual_address_map`), hardware reset systems (`ResetSystem2`), and capsule update queries. |
 | **Device Paths** | Device path nodes and instances (Hardware, ACPI, Messaging, Media, BBS, End), node iteration, validation, and Device Path Utilities (`EFI_DEVICE_PATH_UTILITIES_PROTOCOL`). |
-| **Hardware Architecture** | x86/x86_64 Local APIC, I/O APIC, and structured CPUID feature trees; IA-32 exception contexts; ARM64 GICv2/v3 distributor/CPU interfaces, system registers, and exception vectors; ARM32 (ARMv7-A) exception contexts; RISC-V contexts and SBI extensions (Base, Timer, IPI, HSM, SRST, PMU, DBCN); LoongArch64 exception contexts and CSR parsing; common MMIO, DMA descriptors, and system timers. |
+| **Hardware Architecture** | Comprehensive multi-architecture CPU, MMU, cache, and interrupt support: x86/x86_64 Local APIC, I/O APIC, CPUID, 8042 Keyboard Controller (KBC), Q35 & i440FX chipset PAM/SMRAM registers, HPET, PIT, PIC, CMOS RTC; IA-32 control registers (CR0-CR4), 32-bit & PAE paging, GDT/IDT descriptors, and TSS32; ARM64 GICv2/v3 distributor/CPU interfaces, system registers, and exception vectors; ARM32 (ARMv7-A) CP15 coprocessor, short-descriptor MMU, cache maintenance, and vectors; RISC-V PLIC, CLINT, Zicbom cache-block management, Sv39/Sv48/Sv57 paging, and SBI extensions; LoongArch64 memory barriers, `cacop` cache maintenance, IOCSR, multi-level paging, and timer CSRs; common MMIO, DMA descriptors, and system timers. |
 | **Firmware Synchronization** | `#![no_std]` high-performance concurrency primitives: ticket locks, spinlocks, CPU barriers, and interrupt-safe locks (`IntrLock`) tailored for multi-core MP Services and runtime environments. |
 | **PCI Subsystem** | `EfiPciIoProtocol`, `EfiPciRootBridgeIoProtocol`, `EfiPciHostBridgeResourceAllocationProtocol`, `EfiPciHotPlugInitProtocol`, CXL 2.0/3.0 protocol, Type 0/1 header decoding, BAR resource allocation, capability list traversal, and PCIe configuration space access. |
-| **USB Subsystem** | USB Host Controller interfaces (`EFI_USB2_HC_PROTOCOL`, `EFI_USB3_HC_PROTOCOL`, EHCI, XHCI TRBs/rings), USB I/O Protocol, standard descriptors, HID report parser, and USB Mass Storage (Bulk-Only Transport & SCSI). |
-| **Storage & Filesystems** | Block I/O & Block I/O 2, Disk I/O & Disk I/O 2, Simple File System (`EFI_FILE_PROTOCOL`), Storage Security Command Protocol (TCG Opal / IEEE 1667), Erase Block Protocol, Disk Info Protocol, RAM Disk Protocol, SD/MMC Pass-Thru, Partition discovery (MBR, GPT, protective MBR, EBR, Partition Info), `#![no_std]` FAT12/16/32 reader with LFN, and ATA/NVMe/SCSI pass-thru protocols. |
+| **USB Subsystem** | USB Host Controller interfaces (`EFI_USB2_HC_PROTOCOL`, `EFI_USB3_HC_PROTOCOL`, UHCI 1.1, OHCI 1.0a, EHCI, XHCI TRBs/rings), USB I/O Protocol, standard descriptors, HID report parser, and USB Mass Storage (Bulk-Only Transport & SCSI). |
+| **Storage & Filesystems** | SATA AHCI 1.3.1 (GHC, port registers, FIS packets, PRDT, command headers), Block I/O & Block I/O 2, Disk I/O & Disk I/O 2, Simple File System (`EFI_FILE_PROTOCOL`), Storage Security Command Protocol (TCG Opal / IEEE 1667), Erase Block Protocol, Disk Info Protocol, RAM Disk Protocol, SD/MMC Pass-Thru, Partition discovery (MBR, GPT, protective MBR, EBR, Partition Info), `#![no_std]` FAT12/16/32 reader with LFN, and ATA/NVMe/SCSI pass-thru protocols. |
 | **Cryptography & Security** | Constant-time AES-128/256, SHA-1/224/256/384/512, SHA-3, RSA PKCS#1 v1.5 verification, X.509 ASN.1 certificate decoding, Authenticode PE signature verification, Image Execution Information Table (`EFI_IMAGE_EXECUTION_INFO_TABLE_GUID`), Secure Boot key databases (`PK`, `KEK`, `db`, `dbx`), RNG Protocol, PKCS#7 Verification Protocol, Confidential Computing (CC) Measurement Protocol, and Device Security Protocols. |
 | **TCG / TPM** | TPM 1.2 and TPM 2.0 protocols (`EfiTcg2Protocol`), TCG event log parsing, SHA-1/SHA-256 PCR bank operations, startup commands, and measurements. |
-| **ACPI & SMBIOS** | Full ACPI table generators and bounded parsers (RSDP, RSDT, XSDT, FADT, MADT, MCFG, HPET, DMAR, SRAT, SLIT, SPCR, BGRT, FACS, DSDT, SSDT), ACPI SDT protocol, SMBIOS Protocol (`EFI_SMBIOS_PROTOCOL`), and SMBIOS 2.x/3.x entry points and structured record parsers. |
+| **ACPI & SMBIOS** | Full ACPI table generators and bounded parsers (RSDP, RSDT, XSDT, FADT, MADT, MCFG, HPET, DMAR, SRAT, SLIT, SPCR, BGRT, FACS, DSDT, SSDT, WDAT, WSMT), ACPI SDT protocol, SMBIOS Protocol (`EFI_SMBIOS_PROTOCOL`), and SMBIOS 2.x/3.x entry points and structured record parsers. |
 | **Network Protocols** | SNP (Simple Network), MNP, ARP, VLAN Config, IPv4, IPv6, IPv4/v6 Config (`EFI_IP4_CONFIG2_PROTOCOL`, `EFI_IP6_CONFIG_PROTOCOL`), ICMP, IGMP, NDP, UDPv4/v6, TCPv4/v6, TLS, DHCPv4/v6 (`EFI_DHCP4_PROTOCOL`, `EFI_DHCP6_PROTOCOL`), MTFTPv4/v6 (`EFI_MTFTP4_PROTOCOL`, `EFI_MTFTP6_PROTOCOL`), DNS, HTTP, REST EX, Redfish Discover, PXE Base Code, NII / UNDI (`EFI_NETWORK_INTERFACE_IDENTIFIER_PROTOCOL`), IEEE 802.11 WiFi (`EFI_WIRELESS_MAC_CONNECTION_PROTOCOL`, `EFI_WIFI2_PROTOCOL`), EAP & Supplicant, IPsec / IKEv2 VPN (`EFI_IPSEC_PROTOCOL`, `EFI_IPSEC2_PROTOCOL`, `EFI_IPSEC_CONFIG_PROTOCOL`), and HTTP/SOCKS enterprise proxy & WPAD Option 252 routing. |
 | **Firmware & PI Formats** | Universal Payload (`UNIVERSAL_PAYLOAD_IDENTIFIER`, `'PLDH'`), Intel FSP 2.x headers (`FspInfoHeader`, `'FSPH'`), Platform Runtime Mechanism (PRM), Hand-Off Blocks (HOBs), Firmware Volume/FMP, HII/IFR, DEPEX, PE32/PE32+/TE headers, and Standalone/Traditional MM communication (`EFI_MM_COMMUNICATION2_PROTOCOL`, `EFI_MM_SYSTEM_TABLE`). |
 | **Manageability** | IPMI Protocol & KCS register interface, MCTP packet/message dispatch, and PLDM Protocol with base and platform monitoring commands. |
-| **Drivers & Binding** | UEFI Driver Binding Protocol (`EFI_DRIVER_BINDING_PROTOCOL`), Component Name Protocols (1 & 2), Loaded Image Protocol, Driver Health Protocol, Driver Diagnostics Protocols (1 & 2), Platform/Bus Driver Override Protocols, Driver Supported EFI Version, ARM SCMI Protocol, VirtIO Device Protocol, and native driver lifecycle registries. |
+| **Drivers & Binding** | UEFI Driver Binding Protocol (`EFI_DRIVER_BINDING_PROTOCOL`), Component Name Protocols (1 & 2), Loaded Image Protocol, Driver Health Protocol, Driver Diagnostics Protocols (1 & 2), Platform/Bus Driver Override Protocols, Driver Supported EFI Version, ARM SCMI Protocol, `VirtIO` Device Protocol & Subsystems (split/packed Virtqueue rings, `virtio-blk`, `virtio-net`, `virtio-console`, `VirtIO` MMIO), Flattened Device Tree (FDT) binary reader, and native driver lifecycle registries. |
 | **Graphics & Display** | Graphics Output Protocol (GOP) with high-performance software BLT engine, Universal Graphics Adapter (UGA) Draw Protocol (`EFI_UGA_DRAW_PROTOCOL_GUID`), EDID Discovered & Active protocols, and Pixel formats (RGB, BGR, Bitmask, BltOnly). |
 | **Console & Shell** | Simple Text Input/Output, Simple Pointer & Absolute Pointer protocols, Console Control Protocol (`EFI_CONSOLE_CONTROL_PROTOCOL`), Serial I/O Protocol (`EFI_SERIAL_IO_PROTOCOL`), Unicode Collation Protocols (`EFI_UNICODE_COLLATION_PROTOCOL`, `EFI_UNICODE_COLLATION2_PROTOCOL`), UEFI Shell / Shell Parameters protocols, and Built-in Shell Command Framework with registry & execution status codes (`ShellStatus`). |
 | **Mobile & Peripheral** | Android Boot & Fastboot protocols, Bluetooth Host Controller, Bluetooth Configuration & GATT protocols, Audio I/O protocol, and I2C/SPI/SMBus host and device protocols. |
@@ -216,7 +216,7 @@ pub fn inspect_rsdp(rsdp_bytes: &[u8]) -> Option<RsdpInfo> {
 Run the comprehensive test suite and linters locally:
 
 ```bash
-# Run unit and integration tests (271 suites, 1,000+ tests)
+# Run unit and integration tests (280+ suites, 1,000+ tests)
 cargo test --all-features
 
 # Strict lint verification
@@ -253,19 +253,19 @@ rover-uefi/
 │   ├── lib.rs                  # Crate root, no_std configuration & top-level exports
 │   ├── abi/                    # Primitive types, calling conventions & status codes
 │   ├── arch/                   # Hardware architecture support (x86, ARM64, RISC-V, ARM32, IA-32, LoongArch64)
-│   │   ├── arm32/              # ARMv7-A 32-bit exception contexts
+│   │   ├── arm32/              # ARMv7-A CP15 coprocessor, short-descriptor MMU, cache maintenance, vectors
 │   │   ├── arm64/              # ARM64 exception contexts & GICv2/v3 support
 │   │   ├── common/             # MMIO, DMA descriptors, and system timers
-│   │   ├── ia32/               # IA-32 32-bit x86 exception contexts
-│   │   ├── loongarch64/        # LoongArch64 exception contexts & CSR parsing
-│   │   ├── riscv/              # RISC-V contexts & SBI interfaces
-│   │   └── x86/                # APIC, I/O APIC, CPUID, and context handling
-│   ├── base/                   # GUIDs, handles, statuses, events, CRC32, drivers & bounded byte buffers
+│   │   ├── ia32/               # IA-32 CR0-CR4, 32-bit & PAE paging, GDT/IDT descriptors, TSS32
+│   │   ├── loongarch64/        # LoongArch64 barriers, cacop cache maintenance, IOCSR, paging, CSRs
+│   │   ├── riscv/              # RISC-V PLIC, CLINT, Zicbom cache, Sv39/Sv48/Sv57 paging, SBI
+│   │   └── x86/                # APIC, I/O APIC, CPUID, 8042 KBC, Q35/i440FX chipsets, HPET, PIT, PIC, CMOS RTC
+│   ├── base/                   # GUIDs, handles, statuses, events, CRC32, FDT binary parser, drivers & buffers
 │   ├── services/               # Boot Services and Runtime Services wrappers
 │   ├── sync/                   # Firmware synchronization primitives (spinlocks, ticket locks, barriers, interrupt locks)
 │   ├── tables/                 # System, Boot, Runtime, Configuration, ESRT, and Load Option tables
 │   └── protocols/              # UEFI & PI protocol interfaces
-│       ├── acpi/               # ACPI table discovery, parsing, validation & SDT protocol
+│       ├── acpi/               # ACPI table discovery, parsing (including WDAT, WSMT), validation & SDT protocol
 │       ├── android/            # Android boot & Fastboot protocol interfaces
 │       ├── audio/              # Audio I/O protocol
 │       ├── bluetooth/          # Bluetooth Host Controller, configuration & GATT protocols
@@ -274,7 +274,7 @@ rover-uefi/
 │       ├── debug/              # Debug support & debug port communication
 │       ├── device_path/        # Device path nodes, instances & utilities
 │       ├── diagnostic/         # Status codes, metronome, timestamp & timer architectures
-│       ├── driver/             # Driver binding, health, diagnostics, overrides & supported versions
+│       ├── driver/             # Driver binding, health, diagnostics, VirtIO subsystems (rings, blk, net, console, MMIO)
 │       ├── firmware/           # Universal Payload, Intel FSP 2.x, PRM, MM/SMM, HOBs, PCD, PEI & DXE services, sections & decompression
 │       ├── graphics/           # Graphics Output Protocol (GOP), UGA Draw Protocol, EDID & software BLT engine
 │       ├── i2c/                # I2C host, master, and device protocols
@@ -286,9 +286,9 @@ rover-uefi/
 │       ├── smbios/             # SMBIOS 2.x/3.x table discovery, structure parsers & SMBIOS protocol
 │       ├── smbus/              # SMBus Host Controller protocol
 │       ├── spi/                # SPI host, master, and device protocols
-│       ├── storage/            # Block I/O, Disk I/O, security, erase, disk info, RAM disk, SD/MMC, FAT
-│       └── usb/                # USB I/O, XHCI, EHCI, HID descriptors & mass storage
-└── tests/                      # 271 native integration test suites
+│       ├── storage/            # SATA AHCI 1.3.1, Block I/O, Disk I/O, security, erase, disk info, RAM disk, SD/MMC, FAT
+│       └── usb/                # USB I/O, UHCI 1.1, OHCI 1.0a, EHCI, XHCI TRBs/rings, HID descriptors & mass storage
+└── tests/                      # 280+ native integration test suites
 ```
 
 </details>

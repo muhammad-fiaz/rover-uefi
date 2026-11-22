@@ -1,7 +1,20 @@
 //! # IA-32 (x86 32-bit) Architecture
 //!
-//! Architectural registers, segment registers, and exception context
-//! for 32-bit x86 firmware environments.
+//! Architectural registers, control registers, segment and gate descriptors,
+//! paging structures, and exception contexts for 32-bit x86 firmware environments.
+
+pub mod control_regs;
+pub mod descriptor;
+pub mod paging;
+
+pub use control_regs::{
+    Cr0Flags, Cr4Flags, read_cr0, read_cr2, read_cr3, read_cr4, write_cr0, write_cr3, write_cr4,
+};
+pub use descriptor::{GateDescriptor32, SegmentDescriptor32, TaskStateSegment32};
+pub use paging::{
+    IA32_PAGE_SIZE_2M, IA32_PAGE_SIZE_4K, IA32_PAGE_SIZE_4M, Pde32, Pte32, PtePae, pde_index_32,
+    pte_index_32,
+};
 
 /// EFLAGS Carry Flag.
 pub const EFLAGS_CF: u32 = 0x0000_0001;

@@ -1,14 +1,33 @@
 //! # `LoongArch` 64-bit Architecture
 //!
 //! Architectural general registers, control status registers (CSRs),
-//! and exception context for `LoongArch64` firmware environments.
+//! memory barriers, cache maintenance, IOCSR accesses, paging, and exception contexts
+//! for `LoongArch64` firmware environments.
 
+pub mod barrier;
+pub mod cache;
 pub mod csr;
+pub mod iocsr;
+pub mod paging;
 
+pub use barrier::{DBAR_ANY, DBAR_SYNC, dbar, ibar};
+pub use cache::{
+    CACOP_HIT_INVAL_D, CACOP_HIT_INVAL_I, CACOP_HIT_WB_INVAL_D, LOONGARCH64_CACHE_LINE_SIZE, cacop,
+    invalidate_instruction_cache_range, writeback_invalidate_data_cache_range,
+};
 pub use csr::{
-    CSR_ASID, CSR_BADI, CSR_BADV, CSR_CRMD, CSR_ECFG, CSR_EENTRY, CSR_ERA, CSR_ESTAT, CSR_EUEN,
-    CSR_PGD, CSR_PGDH, CSR_PGDL, CSR_PRMD, CSR_TLBEHI, CSR_TLBELO0, CSR_TLBELO1, CSR_TLBIDX, Crmd,
-    csr_read, csr_write,
+    CSR_ASID, CSR_BADI, CSR_BADV, CSR_CPUID, CSR_CRMD, CSR_ECFG, CSR_EENTRY, CSR_ERA, CSR_ESTAT,
+    CSR_EUEN, CSR_PGD, CSR_PGDH, CSR_PGDL, CSR_PRMD, CSR_TCFG, CSR_TICLR, CSR_TID, CSR_TLBEHI,
+    CSR_TLBELO0, CSR_TLBELO1, CSR_TLBIDX, CSR_TVAL, Crmd, Tcfg, csr_read, csr_write,
+};
+pub use iocsr::{
+    IOCSR_CPUNAME, IOCSR_EXTIOI_EN_BASE, IOCSR_EXTIOI_ISR_BASE, IOCSR_EXTIOI_ROUTE_BASE,
+    IOCSR_FEATURES, IOCSR_NODECNT, IOCSR_VENDOR, iocsr_read32, iocsr_read64, iocsr_write32,
+    iocsr_write64,
+};
+pub use paging::{
+    LOONGARCH64_PAGE_SIZE_1G, LOONGARCH64_PAGE_SIZE_2M, LOONGARCH64_PAGE_SIZE_4K, LoongArchPte,
+    invtlb_all, invtlb_vaddr,
 };
 
 /// `LoongArch` 64-bit general purpose and control registers at exception entry.

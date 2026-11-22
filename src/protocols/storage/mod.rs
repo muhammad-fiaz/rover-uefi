@@ -7,6 +7,7 @@
 //! partitions, volumes, and file handles are
 //! distinct firmware objects.
 
+pub mod ahci;
 pub mod ata_passthru;
 pub mod block_io;
 pub mod block_io_crypto;
@@ -31,6 +32,11 @@ pub mod storage_security;
 pub mod tape_io;
 pub mod ufs;
 
+pub use ahci::{
+    AHCI_MAX_COMMAND_SLOTS, AHCI_MAX_PORTS, AHCI_SIG_ATAPI, AHCI_SIG_PM, AHCI_SIG_SATA,
+    AHCI_SIG_SEMB, AhciCommandHeader, AhciPort, AhciPrdtEntry, AhciReceivedFis, FisRegD2H,
+    FisRegH2D,
+};
 pub use ata_passthru::{
     ATA_ATAPI_POLICY_PROTOCOL_GUID, ATA_ATAPI_POLICY_VERSION,
     ATA_PASS_THRU_PROTOCOL_GUID as ATA_PASS_THRU_GUID, AtaAtapiPolicy, EfiAtaAtapiPolicyProtocol,

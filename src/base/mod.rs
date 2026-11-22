@@ -16,6 +16,7 @@ pub mod bytes;
 pub mod crc;
 pub mod driver;
 pub mod event;
+pub mod fdt;
 pub mod guid;
 pub mod handle;
 pub mod memory;
@@ -27,6 +28,10 @@ pub mod types;
 pub mod virtual_address;
 
 pub use event::EfiEvent;
+pub use fdt::{
+    FDT_BEGIN_NODE, FDT_END, FDT_END_NODE, FDT_MAGIC, FDT_NOP, FDT_PROP, FdtError, FdtHeader,
+    FdtReader, FdtReserveEntry,
+};
 pub use guid::{EfiGuid, GuidParseError};
 pub use handle::EfiHandle;
 pub use memory::{

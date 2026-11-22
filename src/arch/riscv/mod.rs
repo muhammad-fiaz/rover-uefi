@@ -1,7 +1,8 @@
 //! # The RISC-V architecture
 //!
-//! The calling convention of the supervisor binary interface and
-//! the register image of a trap to the supervisor mode.
+//! The calling convention of the supervisor binary interface,
+//! the register image of a trap to the supervisor mode, interrupt controllers,
+//! cache operations, and multi-level paging.
 //!
 //! * `sbi` describes the identifiers and the argument passing
 //!   convention of the supervisor binary interface.
@@ -9,15 +10,23 @@
 //!   the cause of a trap.
 
 pub mod boot_protocol;
+pub mod cache;
+pub mod clint;
 pub mod context;
 pub mod csr;
 pub mod paging;
+pub mod plic;
 pub mod sbi;
 
 pub use boot_protocol::{
     RISCV_BOOT_PROTOCOL_GUID, RISCV_BOOT_PROTOCOL_REVISION, RiscvBoot, RiscvBootProtocol,
     RiscvGetBootHartId,
 };
+pub use cache::{
+    RISCV_CACHE_BLOCK_SIZE, cbo_clean, cbo_flush, cbo_inval, fence_i, writeback_data_cache_range,
+    writeback_invalidate_data_cache_range,
+};
+pub use clint::{CLINT_MSIP_BASE, CLINT_MTIME_OFFSET, CLINT_MTIMECMP_BASE, Clint};
 pub use csr::{
     CSR_CYCLE, CSR_MCAUSE, CSR_MCOUNTEREN, CSR_MEDELEG, CSR_MEPC, CSR_MIDELEG, CSR_MIE, CSR_MIP,
     CSR_MISA, CSR_MSCRATCH, CSR_MSTATUS, CSR_MTVAL, CSR_MTVEC, CSR_PMPADDR0, CSR_PMPADDR1,
@@ -29,8 +38,14 @@ pub use csr::{
     decode_pmp_napot, encode_pmp_napot, sfence_vma,
 };
 pub use paging::{
-    RISCV_ENTRIES_PER_TABLE, RISCV_PAGE_SIZE_1G, RISCV_PAGE_SIZE_2M, RISCV_PAGE_SIZE_4K, RiscvPte,
-    RiscvPteFlags, sv39_page_offset, sv39_vpn0_index, sv39_vpn1_index, sv39_vpn2_index,
+    RISCV_ENTRIES_PER_TABLE, RISCV_PAGE_SIZE_1G, RISCV_PAGE_SIZE_2M, RISCV_PAGE_SIZE_4K,
+    RISCV_PAGE_SIZE_512G, RiscvPte, RiscvPteFlags, sv39_page_offset, sv39_vpn0_index,
+    sv39_vpn1_index, sv39_vpn2_index, sv48_vpn3_index, sv57_vpn4_index,
+};
+pub use plic::{
+    PLIC_CLAIM_OFFSET, PLIC_CONTEXT_BASE, PLIC_CONTEXT_STRIDE, PLIC_ENABLE_BASE,
+    PLIC_ENABLE_STRIDE, PLIC_MAX_SOURCES, PLIC_PENDING_BASE, PLIC_PRIORITY_BASE,
+    PLIC_THRESHOLD_OFFSET, Plic,
 };
 
 pub use context::{

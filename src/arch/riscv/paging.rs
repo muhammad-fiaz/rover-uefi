@@ -1,4 +1,4 @@
-//! # RISC-V Sv39 and Sv48 MMU and Paging
+//! # RISC-V `Sv39`, `Sv48`, and `Sv57` MMU and Paging
 //!
 //! Provides page table entry bitfields, Sv39 virtual address decomposition,
 //! and page directory structures for 64-bit RISC-V firmware systems.
@@ -9,6 +9,8 @@ pub const RISCV_PAGE_SIZE_4K: usize = 4096;
 pub const RISCV_PAGE_SIZE_2M: usize = 2 * 1024 * 1024;
 /// 1 GiB gigapage size in bytes.
 pub const RISCV_PAGE_SIZE_1G: usize = 1024 * 1024 * 1024;
+/// 512 GiB terapage size in bytes (Sv48 level 3 page).
+pub const RISCV_PAGE_SIZE_512G: u64 = 512 * 1024 * 1024 * 1024;
 /// Number of entries contained in a single 4 KiB RISC-V page table.
 pub const RISCV_ENTRIES_PER_TABLE: usize = 512;
 
@@ -198,4 +200,24 @@ pub const fn sv39_vpn0_index(vaddr: usize) -> usize {
 #[inline]
 pub const fn sv39_page_offset(vaddr: usize) -> usize {
     vaddr & 0xFFF
+}
+
+/// Extracts the `VPN[3]` index (level 3) from an Sv48 virtual address (bits 39..47).
+#[must_use]
+#[inline]
+pub const fn sv48_vpn3_index(vaddr: u64) -> usize {
+    #[allow(clippy::cast_possible_truncation)]
+    {
+        ((vaddr >> 39) & 0x1FF) as usize
+    }
+}
+
+/// Extracts the `VPN[4]` index (level 4) from an Sv57 virtual address (bits 48..56).
+#[must_use]
+#[inline]
+pub const fn sv57_vpn4_index(vaddr: u64) -> usize {
+    #[allow(clippy::cast_possible_truncation)]
+    {
+        ((vaddr >> 48) & 0x1FF) as usize
+    }
 }

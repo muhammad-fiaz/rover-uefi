@@ -39,6 +39,8 @@ pub mod table;
 pub mod tpm2;
 pub mod types;
 pub mod validation;
+pub mod wdat;
+pub mod wsmt;
 
 pub use bert::{BertInfo, GenericErrorStatusBlock, parse_bert, parse_generic_error_status};
 pub use bgrt::{BgrtInfo, parse_bgrt};
@@ -95,5 +97,9 @@ pub use tpm2::{Tpm2Info, parse_tpm2};
 pub use types::{
     SIG_BERT, SIG_BGRT, SIG_CEDT, SIG_DBG2, SIG_DMAR, SIG_DSDT, SIG_FACS, SIG_FADT, SIG_FPDT,
     SIG_GTDT, SIG_HEST, SIG_HPET, SIG_IORT, SIG_MADT, SIG_MCFG, SIG_NFIT, SIG_PPTT, SIG_PRMT,
-    SIG_RSDT, SIG_SLIT, SIG_SPCR, SIG_SRAT, SIG_SSDT, SIG_TPM2, SIG_XSDT,
+    SIG_RSDT, SIG_SLIT, SIG_SPCR, SIG_SRAT, SIG_SSDT, SIG_TPM2, SIG_WDAT, SIG_WSMT, SIG_XSDT,
 };
+pub use wdat::{
+    WdatInfo, WdatInstruction, parse_wdat, parse_wdat_instruction, wdat_action, wdat_flags,
+};
+pub use wsmt::{WsmtInfo, parse_wsmt, wsmt_flags};

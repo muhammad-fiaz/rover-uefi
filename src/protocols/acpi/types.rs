@@ -76,3 +76,9 @@ pub const SIG_IORT: [u8; 4] = *b"IORT";
 
 /// FPDT signature.
 pub const SIG_FPDT: [u8; 4] = *b"FPDT";
+
+/// WDAT signature (Watchdog Action Table).
+pub const SIG_WDAT: [u8; 4] = *b"WDAT";
+
+/// WSMT signature (Windows SMM Security Mitigations Table).
+pub const SIG_WSMT: [u8; 4] = *b"WSMT";

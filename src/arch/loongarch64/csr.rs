@@ -37,6 +37,52 @@ pub const CSR_PGDL: u32 = 0x19;
 pub const CSR_PGDH: u32 = 0x1A;
 /// Page Global Directory Base (`PGD`).
 pub const CSR_PGD: u32 = 0x1B;
+/// CPU Identification (`CPUID`).
+pub const CSR_CPUID: u32 = 0x20;
+/// Timer ID (`TID`).
+pub const CSR_TID: u32 = 0x40;
+/// Timer Configuration (`TCFG`).
+pub const CSR_TCFG: u32 = 0x41;
+/// Timer Current Value (`TVAL`).
+pub const CSR_TVAL: u32 = 0x42;
+/// Timer Interrupt Clear (`TICLR`).
+pub const CSR_TICLR: u32 = 0x44;
+
+/// Timer Configuration Register (`TCFG`) helper.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub struct Tcfg(pub u64);
+
+impl Tcfg {
+    /// Timer enable bit (`En`, bit 0).
+    pub const ENABLE: Self = Self(1 << 0);
+    /// Periodic timer mode (`Periodic`, bit 1): 1 = periodic, 0 = one-shot.
+    pub const PERIODIC: Self = Self(1 << 1);
+    /// Initial value mask (bits 47:2).
+    pub const INIT_VAL_MASK: u64 = 0x0000_FFFF_FFFF_FFFC;
+
+    /// Creates a timer configuration with an initial countdown tick value.
+    #[must_use]
+    pub const fn new(init_val: u64, periodic: bool) -> Self {
+        let mut val = (init_val << 2) & Self::INIT_VAL_MASK;
+        val |= Self::ENABLE.0;
+        if periodic {
+            val |= Self::PERIODIC.0;
+        }
+        Self(val)
+    }
+
+    /// Returns `true` if the timer is enabled.
+    #[must_use]
+    pub const fn is_enabled(self) -> bool {
+        (self.0 & Self::ENABLE.0) != 0
+    }
+
+    /// Returns `true` if the timer operates in periodic mode.
+    #[must_use]
+    pub const fn is_periodic(self) -> bool {
+        (self.0 & Self::PERIODIC.0) != 0
+    }
+}
 
 /// Current Mode Information (`CRMD`) bitflags.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
