@@ -11,8 +11,6 @@
 <a href="https://github.com/muhammad-fiaz/rover-uefi/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/muhammad-fiaz/rover-uefi/ci.yml?branch=main&label=CI" alt="CI"></a>
 <a href="https://github.com/muhammad-fiaz/rover-uefi/actions/workflows/github-code-scanning/codeql"><img src="https://github.com/muhammad-fiaz/rover-uefi/actions/workflows/github-code-scanning/codeql/badge.svg" alt="CodeQL"></a>
 <img src="https://img.shields.io/badge/platforms-x86__64--uefi%20%7C%20aarch64--uefi%20%7C%20i686--uefi-blue" alt="Supported Platforms">
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/github.com/muhammad-fiaz/rover-uefi/"><img alt="Hits" src="https://hits.sh/github.com/muhammad-fiaz/rover-uefi.svg"/></a>
 
 <p><em>Modern, feature-rich, cross-platform UEFI and PI firmware development in Rust.</em></p>
@@ -22,7 +20,7 @@
 `rover-uefi` is a modern, feature-rich, cross-platform firmware development library for the UEFI and Platform Initialization (PI) specifications in Rust. It provides spec-accurate ABIs, system tables, Boot and Runtime Services, 60+ protocols, native cryptography, and bounded parsers for cross-platform pre-boot environments.
 
 > [!TIP]
-> If you build with `rover-uefi`, make sure give it a star ⭐ on Github!
+> If you build with `rover-uefi`, make sure give it a star on Github!
 
 ---
 
@@ -41,6 +39,7 @@
 | **PCI Subsystem** | `EfiPciIoProtocol`, `EfiPciRootBridgeIoProtocol`, `EfiPciHostBridgeResourceAllocationProtocol`, `EfiPciHotPlugInitProtocol`, CXL 2.0/3.0 protocol, Type 0/1 header decoding, BAR resource allocation, capability list traversal, and PCIe configuration space access. |
 | **USB Subsystem** | USB Host Controller interfaces (`EFI_USB2_HC_PROTOCOL`, `EFI_USB3_HC_PROTOCOL`, UHCI 1.1, OHCI 1.0a, EHCI, XHCI TRBs/rings), USB I/O Protocol, standard descriptors, HID report parser, and USB Mass Storage (Bulk-Only Transport & SCSI). |
 | **Storage & Filesystems** | SATA AHCI 1.3.1 (GHC, port registers, FIS packets, PRDT, command headers), Block I/O & Block I/O 2, Disk I/O & Disk I/O 2, Simple File System (`EFI_FILE_PROTOCOL`), Storage Security Command Protocol (TCG Opal / IEEE 1667), Erase Block Protocol, Disk Info Protocol, RAM Disk Protocol, SD/MMC Pass-Thru, Partition discovery (MBR, GPT, protective MBR, EBR, Partition Info), `#![no_std]` FAT12/16/32 reader with LFN, and ATA/NVMe/SCSI pass-thru protocols. |
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 | **Cryptography & Security** | Constant-time AES-128/256, SHA-1/224/256/384/512, SHA-3, RSA PKCS#1 v1.5 verification, X.509 ASN.1 certificate decoding, Authenticode PE signature verification, Image Execution Information Table (`EFI_IMAGE_EXECUTION_INFO_TABLE_GUID`), Secure Boot key databases (`PK`, `KEK`, `db`, `dbx`), RNG Protocol, PKCS#7 Verification Protocol, Confidential Computing (CC) Measurement Protocol, and Device Security Protocols. |
 | **TCG / TPM** | TPM 1.2 and TPM 2.0 protocols (`EfiTcg2Protocol`), TCG event log parsing, SHA-1/SHA-256 PCR bank operations, startup commands, and measurements. |
 | **ACPI & SMBIOS** | Full ACPI table generators and bounded parsers (RSDP, RSDT, XSDT, FADT, MADT, MCFG, HPET, DMAR, SRAT, SLIT, SPCR, BGRT, FACS, DSDT, SSDT, WDAT, WSMT), ACPI SDT protocol, SMBIOS Protocol (`EFI_SMBIOS_PROTOCOL`), and SMBIOS 2.x/3.x entry points and structured record parsers. |
@@ -74,10 +73,10 @@
 
 | Architecture | Target Triple | Supported |
 |---|---|:---:|
-| **x86_64 (64-bit)** | `x86_64-unknown-uefi` | ✅ |
-| **AArch64 (ARM64)** | `aarch64-unknown-uefi` | ✅ |
-| **x86 (32-bit)** | `i686-unknown-uefi` | ✅ |
-| **Host Test Runner** | `x86_64-pc-windows-msvc` / `x86_64-unknown-linux-gnu` | ✅ |
+| **x86_64 (64-bit)** | `x86_64-unknown-uefi` | |
+| **AArch64 (ARM64)** | `aarch64-unknown-uefi` | |
+| **x86 (32-bit)** | `i686-unknown-uefi` | |
+| **Host Test Runner** | `x86_64-pc-windows-msvc` / `x86_64-unknown-linux-gnu` | |
 
 ### Cross-Compilation
 
@@ -143,26 +142,26 @@ use rover_uefi::tables::{EfiSystemTable, SYSTEM_TABLE_SIGNATURE};
 
 #[unsafe(no_mangle)]
 pub extern "efiapi" fn efi_main(
-    _image_handle: EfiHandle,
-    system_table: *const EfiSystemTable,
+ _image_handle: EfiHandle,
+ system_table: *const EfiSystemTable,
 ) -> EfiStatus {
-    if system_table.is_null() {
-        return EfiStatus::INVALID_PARAMETER;
-    }
+ if system_table.is_null() {
+ return EfiStatus::INVALID_PARAMETER;
+ }
 
-    let st = unsafe { &*system_table };
+ let st = unsafe { &*system_table };
 
-    // Validate table header signature ("IBI SYST")
-    if !st.hdr.has_signature(SYSTEM_TABLE_SIGNATURE) {
-        return EfiStatus::UNSUPPORTED;
-    }
+ // Validate table header signature ("IBI SYST")
+ if !st.hdr.has_signature(SYSTEM_TABLE_SIGNATURE) {
+ return EfiStatus::UNSUPPORTED;
+ }
 
-    EfiStatus::SUCCESS
+ EfiStatus::SUCCESS
 }
 
 #[panic_handler]
 fn panic(_info: &PanicInfo) -> ! {
-    loop {}
+ loop {}
 }
 ```
 
@@ -174,22 +173,22 @@ use rover_uefi::protocols::graphics::{EfiGraphicsOutputProtocol, GRAPHICS_OUTPUT
 use rover_uefi::tables::EfiBootServices;
 
 pub fn locate_gop(bs: &EfiBootServices) -> Option<*mut EfiGraphicsOutputProtocol> {
-    let mut interface = core::ptr::null_mut();
-    let mut guid = GRAPHICS_OUTPUT_GUID;
+ let mut interface = core::ptr::null_mut();
+ let mut guid = GRAPHICS_OUTPUT_GUID;
 
-    let status = unsafe {
-        (bs.locate_protocol)(
-            &mut guid,
-            core::ptr::null_mut(),
-            &mut interface,
-        )
-    };
+ let status = unsafe {
+ (bs.locate_protocol)(
+ &mut guid,
+ core::ptr::null_mut(),
+ &mut interface,
+ )
+ };
 
-    if status.is_success() && !interface.is_null() {
-        Some(interface.cast())
-    } else {
-        None
-    }
+ if status.is_success() && !interface.is_null() {
+ Some(interface.cast())
+ } else {
+ None
+ }
 }
 ```
 
@@ -199,10 +198,10 @@ pub fn locate_gop(bs: &EfiBootServices) -> Option<*mut EfiGraphicsOutputProtocol
 use rover_uefi::protocols::acpi::{RsdpInfo, parse_rsdp};
 
 pub fn inspect_rsdp(rsdp_bytes: &[u8]) -> Option<RsdpInfo> {
-    // Safe bounded zero-copy parsing of ACPI RSDP structure
-    let rsdp = parse_rsdp(rsdp_bytes)?;
-    let _xsdt_addr = rsdp.xsdt_address;
-    Some(rsdp)
+ // Safe bounded zero-copy parsing of ACPI RSDP structure
+ let rsdp = parse_rsdp(rsdp_bytes)?;
+ let _xsdt_addr = rsdp.xsdt_address;
+ Some(rsdp)
 }
 ```
 
@@ -319,3 +318,7 @@ Contributions are welcome! Please refer to the [CONTRIBUTING.md](CONTRIBUTING.md
 ## License
 
 This project is licensed under the **Apache License 2.0** (`Apache-2.0`) - see the [LICENSE](LICENSE) file for details.
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).

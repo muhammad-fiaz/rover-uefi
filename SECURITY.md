@@ -58,4 +58,3 @@ To help us triage and resolve the issue quickly, please provide:
 - **Zero Panics:** Parsers use bounded slice access and checked arithmetic; non-test code enforces `#![deny(clippy::unwrap_used)]` and `#![deny(clippy::expect_used)]`.
 - **Constant-Time Primitives:** Cryptographic operations (AES, SHA, HMAC) avoid secret-dependent timing variations.
 - **Specification-Accurate ABIs:** All function pointers use `extern "efiapi"` with explicit `#[repr(C)]` layouts.
-
